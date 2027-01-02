@@ -1,8 +1,12 @@
 from django.shortcuts import render
-from django.http import HttpResponse
+from .models import Product
 
 def index(request):
-    return render(request, "shop/index.html")
+    products = list(Product.objects.all())
+    product_slides = [products[index:index + 4] for index in range(0, len(products), 4)]
+
+    params = {'product_slides': product_slides}
+    return render(request, "shop/index.html", params)
 
 def about(request):
     return render(request, "shop/about.html")

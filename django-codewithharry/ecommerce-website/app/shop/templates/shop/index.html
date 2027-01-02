@@ -39,196 +39,54 @@
 {% block body %}
     {% load static %}
     <div class="container">
-    <div id="demo" class="carousel slide my-3" data-ride="carousel">
-      <ul class="carousel-indicators">
-        <li data-target="#demo" data-slide-to="0" class="active"></li>
-        <li data-target="#demo" data-slide-to="1"></li>
-        <li data-target="#demo" data-slide-to="2"></li>
-      </ul>
+      {% if product_slides %}
+      <div id="demo" class="carousel slide my-3" data-ride="carousel">
+        <ol class="carousel-indicators">
+          {% for slide in product_slides %}
+          <li data-target="#demo" data-slide-to="{{ forloop.counter0 }}"
+              class="{% if forloop.first %}active{% endif %}"></li>
+          {% endfor %}
+        </ol>
 
-      <!-- The slideshow -->
-      <div class="container carousel-inner no-padding">
-        <div class="carousel-item active">
-          <div class="col-xs-3 col-sm-3 col-md-3">
-            <div class="card" style="width: 18rem">
-              <img src='{% static "shop/watch.jpg" %}' class="card-img-top" alt="..." />
-              <div class="card-body">
-                <h5 class="card-title">Card title</h5>
-                <p class="card-text">
-                  Some quick example text to build on the card title and make up
-                  the bulk of the card's content.
-                </p>
-                <a href="#" class="btn btn-primary">Go somewhere</a>
+        <div class="carousel-inner no-padding">
+          {% for slide in product_slides %}
+          <div class="carousel-item {% if forloop.first %}active{% endif %}">
+            <div class="row">
+              {% for product in slide %}
+              <div class="col-xs-3 col-sm-3 col-md-3">
+                <div class="card h-100">
+                  {% if product.image %}
+                  <img src="{{ product.image.url }}" class="card-img-top"
+                       alt="{{ product.product_name }}">
+                  {% else %}
+                  <img src="{% static 'shop/watch.jpg' %}" class="card-img-top"
+                       alt="{{ product.product_name }}">
+                  {% endif %}
+                  <div class="card-body">
+                    <h5 class="card-title">{{ product.product_name }}</h5>
+                    <p class="card-text">{{ product.desc }}</p>
+                    <p class="card-text"><strong>Rs. {{ product.price }}</strong></p>
+                    <a href="{% url 'ProductView' %}" class="btn btn-primary">
+                      View product
+                    </a>
+                  </div>
+                </div>
               </div>
+              {% endfor %}
             </div>
           </div>
-
-          <div class="col-xs-3 col-sm-3 col-md-3">
-            <div class="card" style="width: 18rem">
-              <img src='{% static "shop/watch.jpg" %}' class="card-img-top" alt="..." />
-              <div class="card-body">
-                <h5 class="card-title">Card title</h5>
-                <p class="card-text">
-                  Some quick example text to build on the card title and make up
-                  the bulk of the card's content.
-                </p>
-                <a href="#" class="btn btn-primary">Go somewhere</a>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-xs-3 col-sm-3 col-md-3">
-            <div class="card" style="width: 18rem">
-              <img src='{% static "shop/watch.jpg" %}' class="card-img-top" alt="..." />
-              <div class="card-body">
-                <h5 class="card-title">Card title</h5>
-                <p class="card-text">
-                  Some quick example text to build on the card title and make up
-                  the bulk of the card's content.
-                </p>
-                <a href="#" class="btn btn-primary">Go somewhere</a>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-xs-3 col-sm-3 col-md-3">
-            <div class="card" style="width: 18rem">
-              <img src='{% static "shop/watch.jpg" %}' class="card-img-top" alt="..." />
-              <div class="card-body">
-                <h5 class="card-title">Card title</h5>
-                <p class="card-text">
-                  Some quick example text to build on the card title and make up
-                  the bulk of the card's content.
-                </p>
-                <a href="#" class="btn btn-primary">Go somewhere</a>
-              </div>
-            </div>
-          </div>
+          {% endfor %}
         </div>
 
-        <div class="carousel-item">
-          <div class="col-xs-3 col-sm-3 col-md-3">
-            <div class="card" style="width: 18rem">
-              <img src='{% static "shop/watch.jpg" %}' class="card-img-top" alt="..." />
-              <div class="card-body">
-                <h5 class="card-title">Card title</h5>
-                <p class="card-text">
-                  Some quick example text to build on the card title and make up
-                  the bulk of the card's content.
-                </p>
-                <a href="#" class="btn btn-primary">Go somewhere</a>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-xs-3 col-sm-3 col-md-3">
-            <div class="card" style="width: 18rem">
-              <img src='{% static "shop/watch.jpg" %}' class="card-img-top" alt="..." />
-              <div class="card-body">
-                <h5 class="card-title">Card title</h5>
-                <p class="card-text">
-                  Some quick example text to build on the card title and make up
-                  the bulk of the card's content.
-                </p>
-                <a href="#" class="btn btn-primary">Go somewhere</a>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-xs-3 col-sm-3 col-md-3">
-            <div class="card" style="width: 18rem">
-              <img src='{% static "shop/watch.jpg" %}' class="card-img-top" alt="..." />
-              <div class="card-body">
-                <h5 class="card-title">Card title</h5>
-                <p class="card-text">
-                  Some quick example text to build on the card title and make up
-                  the bulk of the card's content.
-                </p>
-                <a href="#" class="btn btn-primary">Go somewhere</a>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-xs-3 col-sm-3 col-md-3">
-            <div class="card" style="width: 18rem">
-              <img src='{% static "shop/watch.jpg" %}' class="card-img-top" alt="..." />
-              <div class="card-body">
-                <h5 class="card-title">Card title</h5>
-                <p class="card-text">
-                  Some quick example text to build on the card title and make up
-                  the bulk of the card's content.
-                </p>
-                <a href="#" class="btn btn-primary">Go somewhere</a>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="carousel-item">
-          <div class="col-xs-3 col-sm-3 col-md-3">
-            <div class="card" style="width: 18rem">
-              <img src='{% static "shop/watch.jpg" %}' class="card-img-top" alt="..." />
-              <div class="card-body">
-                <h5 class="card-title">Card title</h5>
-                <p class="card-text">
-                  Some quick example text to build on the card title and make up
-                  the bulk of the card's content.
-                </p>
-                <a href="#" class="btn btn-primary">Go somewhere</a>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-xs-3 col-sm-3 col-md-3">
-            <div class="card" style="width: 18rem">
-              <img src='{% static "shop/watch.jpg" %}' class="card-img-top" alt="..." />
-              <div class="card-body">
-                <h5 class="card-title">Card title</h5>
-                <p class="card-text">
-                  Some quick example text to build on the card title and make up
-                  the bulk of the card's content.
-                </p>
-                <a href="#" class="btn btn-primary">Go somewhere</a>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-xs-3 col-sm-3 col-md-3">
-            <div class="card" style="width: 18rem">
-              <img src='{% static "shop/watch.jpg" %}' class="card-img-top" alt="..." />
-              <div class="card-body">
-                <h5 class="card-title">Card title</h5>
-                <p class="card-text">
-                  Some quick example text to build on the card title and make up
-                  the bulk of the card's content.
-                </p>
-                <a href="#" class="btn btn-primary">Go somewhere</a>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-xs-3 col-sm-3 col-md-3">
-            <div class="card" style="width: 18rem">
-              <img src='{% static "shop/watch.jpg" %}' class="card-img-top" alt="..." />
-              <div class="card-body">
-                <h5 class="card-title">Card title</h5>
-                <p class="card-text">
-                  Some quick example text to build on the card title and make up
-                  the bulk of the card's content.
-                </p>
-                <a href="#" class="btn btn-primary">Go somewhere</a>
-              </div>
-            </div>
-          </div>
-        </div>
+        <a class="carousel-control-prev" href="#demo" data-slide="prev">
+          <span class="carousel-control-prev-icon"></span>
+        </a>
+        <a class="carousel-control-next" href="#demo" data-slide="next">
+          <span class="carousel-control-next-icon"></span>
+        </a>
       </div>
+      {% else %}
+      <p class="my-4">No products are available right now.</p>
+      {% endif %}
     </div>
-
-    <!-- Left and right controls for the slide-->
-    <a class="carousel-control-prev" href="#demo" data-slide="prev">
-      <span class="carousel-control-prev-icon"></span>
-    </a>
-    <a class="carousel-control-next" href="#demo" data-slide="next">
-      <span class="carousel-control-next-icon"></span>
-    </a>
 {% endblock %}
